@@ -16,9 +16,17 @@ jobs:
           flutter-version: '3.24.0'
           channel: 'stable'
 
-      - name: Ensure Android project files exist
-        working-directory: mobile_app
-        run: flutter create . --platforms=android
+      - name: Prepare mobile_app directory and Android project
+        run: |
+          mkdir -p mobile_app/lib
+          if [ -f pubspec.yaml ] && [ ! -f mobile_app/pubspec.yaml ]; then
+            mv pubspec.yaml mobile_app/pubspec.yaml
+          fi
+          if [ -f main.dart ] && [ ! -f mobile_app/lib/main.dart ]; then
+            mv main.dart mobile_app/lib/main.dart
+          fi
+          cd mobile_app
+          flutter create . --platforms=android
 
       - name: Install dependencies
         working-directory: mobile_app
@@ -33,4 +41,3 @@ jobs:
         with:
           name: inspection-scanner-apk
           path: mobile_app/build/app/outputs/flutter-apk/app-debug.apk
-          
