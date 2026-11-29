@@ -11,6 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
@@ -25,6 +30,7 @@ jobs:
           if [ -f main.dart ] && [ ! -f mobile_app/lib/main.dart ]; then
             mv main.dart mobile_app/lib/main.dart
           fi
+          rm -rf "$HOME/.gradle/caches"
           cd mobile_app
           flutter create . --platforms=android
 
